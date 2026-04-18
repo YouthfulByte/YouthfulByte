@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yukai Huang — Data Science MS student, rock climber, badminton player, soccer fan. This is my corner of the internet." />
+  <meta property="og:title" content="Yukai Huang" />
+  <meta property="og:description" content="Data Science MS student. Rock climber. Always chasing the next hard problem." />
+  <meta property="og:type" content="website" />
+  <title>Yukai Huang</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background orbs -->
+  <div class="orb" aria-hidden="true"></div>
+  <div class="orb-2" aria-hidden="true"></div>
+
+  <!-- ========================================
+       Navigation
+  ======================================== -->
+  <nav class="nav" id="nav">
+    <a class="nav__logo" href="#hero">Yukai.</a>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========================================
+       Hero
+  ======================================== -->
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <span class="hero__eyebrow mono">&lt; hey there /&gt;</span>
+      <h1
+        class="hero__name"
+        id="split-text"
+        aria-label="Yukai Huang"
+      >Yukai Huang</h1>
+      <p class="hero__tagline">
+        Data Science MS student.&nbsp; Rock climber.&nbsp; Always chasing the next hard problem.
+      </p>
+      <p class="hero__sub">
+        I build ML models by day and hang off walls by night. This is my corner of the internet.
+      </p>
+      <div class="hero__ctas">
+        <a href="#work" class="btn btn--ghost">See My Work</a>
+        <a href="#contact" class="btn btn--filled">Say Hello</a>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__svg-wrap">
+        <div class="hero__art-glow"></div>
+        <!-- Climbing wall / mountain silhouette SVG -->
+        <svg
+          class="hero__svg"
+          viewBox="0 0 480 480"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <!-- Background circle -->
+          <circle cx="240" cy="240" r="220" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+          <!-- Mountain range — gradient fill -->
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#e040fb;stop-opacity:0.9"/>
+              <stop offset="50%" style="stop-color:#ff7043;stop-opacity:0.9"/>
+              <stop offset="100%" style="stop-color:#ffd600;stop-opacity:0.9"/>
+            </linearGradient>
+            <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#e040fb;stop-opacity:0.35"/>
+              <stop offset="100%" style="stop-color:#ff7043;stop-opacity:0.35"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Back mountains (dimmer) -->
+          <path d="M60 360 L160 180 L220 270 L290 140 L380 280 L420 360 Z"
+            fill="url(#grad2)" opacity="0.5"/>
+
+          <!-- Main mountain (bright, glowing) -->
+          <path d="M80 380 L240 100 L400 380 Z"
+            fill="url(#grad1)" filter="url(#glow)" opacity="0.85"/>
+
+          <!-- Snow cap -->
+          <path d="M240 100 L210 175 L270 175 Z"
+            fill="rgba(255,255,255,0.9)"/>
+
+          <!-- Climbing holds (dots scattered on the mountain face) -->
+          <circle cx="180" cy="280" r="5" fill="rgba(255,255,255,0.7)" filter="url(#glow)"/>
+          <circle cx="215" cy="220" r="6" fill="rgba(255,214,0,0.9)" filter="url(#glow)"/>
+          <circle cx="260" cy="250" r="5" fill="rgba(255,255,255,0.6)" filter="url(#glow)"/>
+          <circle cx="245" cy="300" r="4" fill="rgba(255,112,67,0.9)" filter="url(#glow)"/>
+          <circle cx="195" cy="330" r="5" fill="rgba(224,64,251,0.9)" filter="url(#glow)"/>
+          <circle cx="290" cy="310" r="5" fill="rgba(255,255,255,0.7)" filter="url(#glow)"/>
+          <circle cx="275" cy="350" r="4" fill="rgba(255,214,0,0.8)" filter="url(#glow)"/>
+          <circle cx="230" cy="170" r="5" fill="rgba(255,112,67,0.9)" filter="url(#glow)"/>
+
+          <!-- Climber figure (stylized) -->
+          <g transform="translate(215, 208)" filter="url(#glow)">
+            <!-- head -->
+            <circle cx="0" cy="-14" r="6" fill="white" opacity="0.95"/>
+            <!-- body -->
+            <line x1="0" y1="-8" x2="0" y2="10" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.95"/>
+            <!-- left arm reaching up-left -->
+            <line x1="0" y1="-2" x2="-12" y2="-14" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+            <!-- right arm reaching up -->
+            <line x1="0" y1="-2" x2="10" y2="-12" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+            <!-- left leg -->
+            <line x1="0" y1="10" x2="-9" y2="22" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+            <!-- right leg -->
+            <line x1="0" y1="10" x2="8" y2="20" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.95"/>
+          </g>
+
+          <!-- Dotted route line (path climber is following) -->
+          <path d="M224 230 Q200 310 195 330 Q192 340 195 350"
+            stroke="rgba(255,214,0,0.5)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+
+          <!-- Stars/particles around the composition -->
+          <circle cx="100" cy="120" r="2" fill="rgba(255,255,255,0.4)"/>
+          <circle cx="380" cy="150" r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="430" cy="200" r="2" fill="rgba(224,64,251,0.5)"/>
+          <circle cx="50"  cy="240" r="1.5" fill="rgba(255,214,0,0.4)"/>
+          <circle cx="440" cy="320" r="2" fill="rgba(255,112,67,0.4)"/>
+          <circle cx="70"  cy="340" r="1.5" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="350" cy="90"  r="2" fill="rgba(255,214,0,0.45)"/>
+
+          <!-- Outer decorative ring (dashed) -->
+          <circle cx="240" cy="240" r="215"
+            stroke="url(#grad1)" stroke-width="1" stroke-dasharray="8 6"
+            fill="none" opacity="0.35"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================
+       About
+  ======================================== -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-heading gradient-text anim-hidden">A bit about me</h2>
+      <div class="about__card anim-hidden" data-delay="1">
+        <div class="about__chips">
+          <span class="chip">📍&nbsp; MS Applied Data Science</span>
+          <span class="chip">🔬&nbsp; ML &amp; Deep Learning</span>
+          <span class="chip">🧗&nbsp; Rock Climbing</span>
+          <span class="chip">🏸&nbsp; Badminton</span>
+          <span class="chip">⚽&nbsp; Soccer</span>
+          <span class="chip">🐍&nbsp; Python &amp; R</span>
+        </div>
+        <p class="about__body">
+          I'm a master's student studying <strong>Applied Data Science</strong> — which is a fancy way of saying I spend a lot of
+          time arguing with pandas DataFrames and convincing neural nets to behave. I genuinely love the intersection of
+          curiosity and code: whether that's fine-tuning a model or debugging a weird edge case at midnight.
+          <br/><br/>
+          Outside of all that, I'm probably at the climbing gym projecting a V6, rallying on the badminton court, or
+          chasing a soccer ball around a park somewhere. Big believer in learning by doing — in the gym and in the code.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================
+       Hobbies
+  ======================================== -->
+  <section class="hobbies" id="hobbies">
+    <div class="container">
+      <h2 class="section-heading gradient-text anim-hidden">Beyond the screen</h2>
+      <p class="hobbies__sub anim-hidden" data-delay="1">
+        The stuff that keeps me sane (and sometimes destroys my legs).
+      </p>
+      <div class="hobbies__grid">
+
+        <!-- Rock Climbing -->
+        <div class="hobby-card anim-hidden" data-accent="climbing" data-delay="2">
+          <div class="hobby-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Mountain shape -->
+              <path d="M8 56 L32 12 L56 56 Z" fill="currentColor" opacity="0.2"/>
+              <path d="M8 56 L32 12 L56 56" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+              <!-- Snow cap -->
+              <path d="M32 12 L26 26 L38 26 Z" fill="currentColor" opacity="0.8"/>
+              <!-- Climbing holds -->
+              <circle cx="22" cy="42" r="3" fill="currentColor"/>
+              <circle cx="36" cy="34" r="2.5" fill="currentColor" opacity="0.7"/>
+              <circle cx="44" cy="46" r="3" fill="currentColor" opacity="0.9"/>
+              <!-- Climber figure (tiny) -->
+              <circle cx="30" cy="29" r="2.5" fill="currentColor"/>
+              <line x1="30" y1="31.5" x2="30" y2="37" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="30" y1="33" x2="25" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="30" y1="33" x2="35" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Rock Climbing</h3>
+          <p>
+            My favorite way to reset. There's something about problem-solving on a wall — reading beta, trusting
+            your feet, committing to the move — that hits differently than anything at a desk. Currently projecting
+            outdoor routes and pushing into the V6–V7 range in the gym.
+          </p>
+          <div class="hobby-card__tags">
+            <span class="tag">#Bouldering</span>
+            <span class="tag">#SportClimbing</span>
+            <span class="tag">#SendIt</span>
+          </div>
+        </div>
+
+        <!-- Badminton -->
+        <div class="hobby-card anim-hidden" data-accent="badminton" data-delay="3">
+          <div class="hobby-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Racket handle -->
+              <line x1="44" y1="44" x2="56" y2="56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <!-- Racket frame (oval) -->
+              <ellipse cx="32" cy="28" rx="16" ry="20" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.1" transform="rotate(-10 32 28)"/>
+              <!-- Racket strings (horizontal) -->
+              <line x1="17" y1="24" x2="47" y2="20" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <line x1="16" y1="28" x2="48" y2="28" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <line x1="17" y1="32" x2="47" y2="36" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <!-- Racket strings (vertical) -->
+              <line x1="24" y1="10" x2="22" y2="46" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <line x1="32" y1="8" x2="32" y2="48" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <line x1="40" y1="10" x2="42" y2="46" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <!-- Shuttlecock -->
+              <circle cx="10" cy="14" r="4" fill="currentColor" opacity="0.85"/>
+              <path d="M10 10 Q4 6 6 2 Q10 -1 14 2 Q16 6 10 10" fill="currentColor" opacity="0.4"/>
+            </svg>
+          </div>
+          <h3>Badminton</h3>
+          <p>
+            Grew up playing competitively and it never left me. Fast-twitch, strategic, and deeply satisfying.
+            I play recreational doubles most weekends — the smash is my favorite shot and I am not sorry about it.
+            If you need a doubles partner, I'm in.
+          </p>
+          <div class="hobby-card__tags">
+            <span class="tag">#Doubles</span>
+            <span class="tag">#Smash</span>
+            <span class="tag">#ParkSession</span>
+          </div>
+        </div>
+
+        <!-- Soccer -->
+        <div class="hobby-card anim-hidden" data-accent="soccer" data-delay="4">
+          <div class="hobby-card__icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Ball circle -->
+              <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.08"/>
+              <!-- Pentagon center -->
+              <polygon points="32,20 42,28 38,40 26,40 22,28" fill="currentColor" opacity="0.75"/>
+              <!-- Surrounding patches (soccer ball pattern) -->
+              <path d="M32 8 L32 20" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M32 44 L32 56" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 24 L22 28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M42 28 L54 24" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M16 50 L26 40" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M38 40 L48 50" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Soccer</h3>
+          <p>
+            Casual but passionate. Pick-up games, watching Premier League at unreasonable hours, and
+            complaining about VAR with strangers on the internet. The beautiful game, even when it breaks
+            your heart.
+          </p>
+          <div class="hobby-card__tags">
+            <span class="tag">#PremierLeague</span>
+            <span class="tag">#PickUp</span>
+            <span class="tag">#WeekendLeague</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================
+       Work
+  ======================================== -->
+  <section class="work" id="work">
+    <div class="container">
+      <h2 class="section-heading gradient-text anim-hidden">Things I've built</h2>
+      <p class="work__sub anim-hidden" data-delay="1">
+        A couple of projects — there's more on <a href="https://github.com/YouthfulByte" target="_blank" rel="noopener noreferrer">GitHub&nbsp;↗</a>
+      </p>
+      <div class="work__grid">
+
+        <article class="project-card anim-hidden" data-delay="2">
+          <p class="project-card__label">Machine Learning</p>
+          <h3>Flight Price Prediction</h3>
+          <p>
+            ML model to predict airfare using historical data, feature engineering, and gradient boosting.
+            Helps travelers make smarter booking decisions by forecasting price trends.
+          </p>
+          <div class="project-card__tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Scikit-learn</span>
+            <span class="tech-tag">XGBoost</span>
+            <span class="tech-tag">Pandas</span>
+          </div>
+          <a
+            href="https://github.com/YouthfulByte"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card__link"
+          >View on GitHub &nbsp;→</a>
+        </article>
+
+        <article class="project-card anim-hidden" data-delay="3">
+          <p class="project-card__label">Predictive Analytics</p>
+          <h3>Loan Interest Rate Prediction</h3>
+          <p>
+            Regression model for forecasting loan interest rates with careful feature selection and
+            model optimization. Built to explore real-world financial prediction challenges.
+          </p>
+          <div class="project-card__tech">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Random Forest</span>
+            <span class="tech-tag">TensorFlow</span>
+            <span class="tech-tag">EDA</span>
+          </div>
+          <a
+            href="https://github.com/YouthfulByte"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card__link"
+          >View on GitHub &nbsp;→</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ========================================
+       Contact
+  ======================================== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-heading gradient-text anim-hidden">Find me out there</h2>
+      <p class="contact__sub anim-hidden" data-delay="1">
+        Always up for talking data, climbing beta, or literally anything else. Reach out.
+      </p>
+
+      <div class="contact__links">
+
+        <a
+          href="https://github.com/YouthfulByte"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact__link anim-hidden"
+          data-delay="2"
+        >
+          <svg class="contact__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          <div class="contact__link-text">
+            <span class="contact__link-name">GitHub</span>
+            <span class="contact__link-value">github.com/YouthfulByte</span>
+          </div>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/yukai-huang0830"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact__link anim-hidden"
+          data-delay="3"
+        >
+          <svg class="contact__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <div class="contact__link-text">
+            <span class="contact__link-name">LinkedIn</span>
+            <span class="contact__link-value">linkedin.com/in/yukai-huang0830</span>
+          </div>
+        </a>
+
+        <a
+          href="mailto:yukai@example.com"
+          class="contact__link anim-hidden"
+          data-delay="4"
+        >
+          <svg class="contact__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M2 7l10 7 10-7"/>
+          </svg>
+          <div class="contact__link-text">
+            <span class="contact__link-name">Email</span>
+            <span class="contact__link-value">yukai@example.com</span>
+          </div>
+        </a>
+
+      </div>
+
+      <p class="contact__signoff">
+        Built with <span>way too much CSS</span> and not enough sleep.
+      </p>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
