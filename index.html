@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>我的减肥日记</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <h1>🌱 我的减肥日记</h1>
+  <div class="actions">
+    <button id="exportBtn" class="ghost">导出数据</button>
+    <label class="ghost file-label">
+      导入数据
+      <input type="file" id="importInput" accept="application/json" hidden />
+    </label>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">起始体重</div>
+      <div class="stat-value" id="statStart">— kg</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">当前体重</div>
+      <div class="stat-value" id="statCurrent">— kg</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="stat-label">总变化</div>
+      <div class="stat-value" id="statDelta">— kg</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">记录天数</div>
+      <div class="stat-value" id="statDays">0</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>新增记录</h2>
+    <form id="entryForm" class="form-grid">
+      <label>
+        日期
+        <input type="date" id="inputDate" required />
+      </label>
+      <label>
+        体重 (kg)
+        <input type="number" step="0.1" min="20" max="300" id="inputWeight" placeholder="例如 65.4" required />
+      </label>
+      <label class="full">
+        备注（可选）
+        <input type="text" id="inputNote" maxlength="100" placeholder="今天感觉如何？" />
+      </label>
+      <label class="full">
+        身材自拍（可选，可多张）
+        <input type="file" id="inputPhotos" accept="image/*" multiple capture="environment" />
+      </label>
+      <div id="photoPreview" class="photo-preview"></div>
+      <div class="form-actions">
+        <button type="submit">保存记录</button>
+        <button type="reset" class="ghost">清空</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>体重趋势</h2>
+    <div class="chart-wrap">
+      <canvas id="weightChart"></canvas>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>前后对比</h2>
+    <div class="compare-controls">
+      <label>
+        Before
+        <select id="beforeSelect"></select>
+      </label>
+      <label>
+        After
+        <select id="afterSelect"></select>
+      </label>
+    </div>
+    <div class="compare-view" id="compareView">
+      <div class="compare-side" id="beforeSide">
+        <div class="compare-empty">选择 Before 记录</div>
+      </div>
+      <div class="compare-side" id="afterSide">
+        <div class="compare-empty">选择 After 记录</div>
+      </div>
+    </div>
+    <div id="compareSummary" class="compare-summary"></div>
+  </section>
+
+  <section class="card">
+    <h2>历史记录</h2>
+    <div id="entriesList" class="entries-list">
+      <div class="empty">还没有任何记录，加油！💪</div>
+    </div>
+  </section>
+
+</main>
+
+<div id="lightbox" class="lightbox hidden" role="dialog">
+  <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+  <img id="lightboxImg" alt="" />
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
